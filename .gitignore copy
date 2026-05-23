@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Build / packaging
+build/
+dist/
+*.egg-info/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Logs and temp
+*.log
+*.tmp
+*.swp
+
+# Local env files
+.env
+.env.*
+
+# Node / extension helpers (if used)
+node_modules/
+
+# Generated output from this project
+extracted_files/
+extracted_files_backup_*/
+*.zip
+
+# Optional runtime artifacts
+.extractor_diff_*.tmp

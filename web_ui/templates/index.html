@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UltraExtractor - AI Chat to Real Projects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/app.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="noise"></div>
+
+  <header class="topbar glass">
+    <div class="brand">
+      <div class="logo">UX</div>
+      <div>
+        <h1>UltraExtractor</h1>
+        <p>AI chat to production-ready projects</p>
+      </div>
+    </div>
+    <nav class="topnav">
+      <a href="#landing">Overview</a>
+      <a href="#workspace">Workspace</a>
+      <a href="#extension">Extension</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button id="themeToggle" class="btn btn-ghost">Light</button>
+      <button id="launchWorkspace" class="btn btn-primary">Launch Workspace</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="landing" class="landing">
+      <div class="hero glass">
+        <div class="hero-copy">
+          <p class="eyebrow">Offline-first AI developer utility</p>
+          <h2>Paste AI chat. Get a real project tree in seconds.</h2>
+          <p class="subtext">
+            Parse ChatGPT, Claude, Gemini, DeepSeek, and AI Studio conversations into editable files,
+            validate output, detect secrets, and export a clean ZIP.
+          </p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" id="heroStart">Start Extracting</button>
+            <button class="btn btn-ghost" id="heroSample">Try Sample Chat</button>
+          </div>
+          <div class="trust-row">
+            <span class="chip secure">Local Processing</span>
+            <span class="chip secure">No Cloud Upload Required</span>
+            <span class="chip secure">Secret Detection Built-in</span>
+          </div>
+        </div>
+        <div class="hero-preview">
+          <div class="preview-window glass-soft">
+            <div class="preview-header">
+              <span></span><span></span><span></span>
+              <p>Extraction Timeline</p>
+            </div>
+            <div class="timeline">
+              <div class="timeline-item"><b>01</b><span>Input accepted from ChatGPT export</span></div>
+              <div class="timeline-item"><b>02</b><span>42 code blocks detected</span></div>
+              <div class="timeline-item"><b>03</b><span>37 files mapped to project tree</span></div>
+              <div class="timeline-item"><b>04</b><span>2 secret warnings surfaced</span></div>
+              <div class="timeline-item"><b>05</b><span>ZIP built and downloaded</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="trusted glass-soft">
+        <p>Inspired by workflows from teams shipping with Linear, Vercel, Cursor, Raycast, and Notion-style velocity.</p>
+      </div>
+
+      <section class="feature-grid">
+        <article class="feature-card glass-soft"><h3>AI Extraction Engine</h3><p>Multi-strategy filename inference with context and language fallbacks.</p></article>
+        <article class="feature-card glass-soft"><h3>Project Reconstruction</h3><p>Rebuild trees, preserve paths, and recover structured repositories from raw chat.</p></article>
+        <article class="feature-card glass-soft"><h3>Secret Scanning</h3><p>Inline risk badges and red-flag checks before any commit or share.</p></article>
+        <article class="feature-card glass-soft"><h3>Syntax Validation</h3><p>Python, JS, JSON, HTML, YAML, and shell checks with fast feedback loops.</p></article>
+        <article class="feature-card glass-soft"><h3>README + Metadata</h3><p>Auto-generate starter docs and extraction summaries for instant onboarding.</p></article>
+        <article class="feature-card glass-soft"><h3>Extension + ZIP Export</h3><p>Capture directly from browser chats and ship extracted projects immediately.</p></article>
+      </section>
+
+      <section class="compare-grid">
+        <div class="compare-card glass-soft">
+          <h3>Before</h3>
+          <p>Long chat transcript, mixed snippets, no structure, hidden risks.</p>
+        </div>
+        <div class="compare-card glass-soft">
+          <h3>After</h3>
+          <p>Organized files, editable names, risk flags, project-level export in one flow.</p>
+        </div>
+      </section>
+
+      <section id="extension" class="extension-showcase glass-soft">
+        <h3>Browser Extension Flow</h3>
+        <p>Detect platform, extract code blocks, send to workspace, and export instantly.</p>
+        <div class="platform-row">
+          <span class="chip">ChatGPT</span>
+          <span class="chip">Claude</span>
+          <span class="chip">Gemini</span>
+          <span class="chip">DeepSeek</span>
+          <span class="chip">AI Studio</span>
+        </div>
+      </section>
+
+      <section class="pricing-preview glass-soft">
+        <h3>Pricing Preview</h3>
+        <div class="pricing-grid">
+          <article><h4>Free Local</h4><p>Core extraction and ZIP export, fully local.</p></article>
+          <article><h4>Pro</h4><p>Saved sessions, advanced analytics, team templates.</p></article>
+          <article><h4>Team</h4><p>Shared workspaces, audit trails, policy controls.</p></article>
+        </div>
+      </section>
+
+      <section id="faq" class="faq glass-soft">
+        <h3>FAQ</h3>
+        <details><summary>Is my chat data uploaded?</summary><p>No. This deployment processes locally via your own Flask runtime.</p></details>
+        <details><summary>Can I edit filenames before export?</summary><p>Yes. Every block supports inline rename and include/exclude toggles.</p></details>
+        <details><summary>Does it support big chats?</summary><p>Yes, and the workspace is optimized for filtering and quick review.</p></details>
+      </section>
+    </section>
+
+    <section id="workspace" class="workspace-wrap">
+      <div class="workspace-head glass">
+        <div>
+          <h2>Extraction Workspace</h2>
+          <p>Keyboard shortcuts: <kbd>Ctrl+Enter</kbd> parse, <kbd>/</kbd> search, <kbd>Ctrl+D</kbd> download</p>
+        </div>
+        <div class="workspace-actions">
+          <button id="importSampleBtn" class="btn btn-ghost">Import Sample</button>
+          <button id="parseBtn" class="btn btn-primary">Analyze Chat</button>
+          <button id="downloadBtn" class="btn btn-success" disabled>Download ZIP</button>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <aside class="sidebar glass-soft">
+          <h3>Navigation</h3>
+          <button class="side-link active" data-panel="intake">Input</button>
+          <button class="side-link" data-panel="results">Results</button>
+          <button class="side-link" data-panel="insights">Insights</button>
+          <button class="side-link" data-panel="history">Recent Sessions</button>
+
+          <div class="side-stats" id="sidebarStats">
+            <article><p>Total Blocks</p><strong id="statBlocks">0</strong></article>
+            <article><p>Included Files</p><strong id="statIncluded">0</strong></article>
+            <article><p>Secret Alerts</p><strong id="statSecrets">0</strong></article>
+            <article><p>LOC</p><strong id="statLines">0</strong></article>
+          </div>
+
+          <div class="privacy-note glass-soft">
+            <h4>Privacy</h4>
+            <p>All parsing happens in your local runtime. No remote upload by default.</p>
+          </div>
+        </aside>
+
+        <section class="panel-stack">
+          <section class="panel glass" id="panel-intake">
+            <h3>1. Paste or Upload AI Chat</h3>
+            <div class="dropzone" id="dropzone">
+              <input type="file" id="fileInput" accept=".txt,.md,.json" hidden />
+              <p><b>Drop chat file</b> or click to browse</p>
+              <small>Supports .txt, .md, .json (ChatGPT export)</small>
+            </div>
+
+            <textarea id="pasteArea" placeholder="Paste AI chat here..."></textarea>
+
+            <div class="option-grid">
+              <label><input type="checkbox" id="optSkipCmds" checked /> Skip shell commands</label>
+              <label><input type="checkbox" id="optSkipTree" checked /> Skip tree diagrams</label>
+              <label><input type="checkbox" id="optScanSecrets" checked /> Secret scan</label>
+              <label><input type="checkbox" id="optInitPy" /> Add __init__.py</label>
+              <label><input type="checkbox" id="optValidate" /> Syntax validate</label>
+              <label><input type="checkbox" id="optDetect" /> Detect framework</label>
+              <label><input type="checkbox" id="optGenReadme" /> Generate README</label>
+            </div>
+            <div id="status" class="status"></div>
+          </section>
+
+          <section class="panel glass" id="panel-results">
+            <div class="results-head">
+              <h3>2. Review Extracted Files</h3>
+              <div class="results-tools">
+                <input id="searchInput" placeholder="Search filename or language..." />
+                <select id="riskFilter">
+                  <option value="all">All files</option>
+                  <option value="secrets">Only with secret warnings</option>
+                  <option value="included">Only included</option>
+                </select>
+                <button id="toggleAllBtn" class="btn btn-ghost">Toggle All</button>
+              </div>
+            </div>
+
+            <div id="resultsEmpty" class="empty-state">No extraction yet. Paste a chat and click Analyze Chat.</div>
+            <div id="blocksList" class="blocks-list"></div>
+          </section>
+
+          <section class="panel glass" id="panel-insights">
+            <h3>3. Insights</h3>
+            <div class="insights-grid">
+              <article class="insight glass-soft"><p>Detected Framework</p><strong id="frameworkBadge">Unknown</strong></article>
+              <article class="insight glass-soft"><p>Most Common Language</p><strong id="langBadge">N/A</strong></article>
+              <article class="insight glass-soft"><p>Extraction Quality</p><strong id="qualityBadge">Pending</strong></article>
+            </div>
+            <div id="treeView" class="tree-view"></div>
+          </section>
+
+          <section class="panel glass" id="panel-history">
+            <h3>Recent Sessions</h3>
+            <p class="panel-note">Locally saved snapshots of your latest parsing sessions.</p>
+            <div id="sessionList" class="session-list"></div>
+          </section>
+        </section>
+
+        <aside class="preview-pane glass-soft">
+          <h3>Live Code Preview</h3>
+          <div id="previewMeta" class="preview-meta">Select a block to inspect code.</div>
+          <pre id="previewCode" class="preview-code">// no selection</pre>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer glass-soft">
+    <p>UltraExtractor · Offline-first AI developer platform · Built for speed and trust.</p>
+  </footer>
+
+  <dialog id="onboardingModal" class="onboarding glass">
+    <h3>Welcome to UltraExtractor</h3>
+    <p>Turn AI chats into clean project folders in 3 steps.</p>
+    <ol>
+      <li>Paste or drop your chat transcript.</li>
+      <li>Review files, risks, and names.</li>
+      <li>Download production-ready ZIP.</li>
+    </ol>
+    <div class="onboard-actions">
+      <button id="onboardSample" class="btn btn-ghost">Load Sample</button>
+      <button id="onboardDone" class="btn btn-primary">Start</button>
+    </div>
+  </dialog>
+
+  <div id="confettiRoot" aria-hidden="true"></div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

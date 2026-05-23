@@ -1,0 +1,11 @@
+# Core — zero dependencies (Python standard library only)
+# Optional dependencies for extra features:
+
+# Web UI
+flask>=2.3.0
+
+# YAML syntax validation (optional)
+pyyaml>=6.0
+
+# File watching with inotify/kqueue (optional, falls back to polling)
+watchdog>=3.0.0

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UltraExtractor</title>
+  <style>
+    :root {
+      --bg: #0b101a;
+      --surface: #121a28;
+      --border: rgba(122, 145, 191, 0.3);
+      --text: #e9f1ff;
+      --muted: #99abc9;
+      --brand: #6d8fff;
+      --success: #31d3a0;
+      --danger: #ff7f97;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: 350px;
+      background: radial-gradient(circle at 10% -20%, #1d3264 0%, transparent 35%), var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, sans-serif;
+    }
+    .wrap { padding: 14px; }
+    .head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+      background: rgba(18, 26, 40, 0.85);
+      border-radius: 14px;
+      padding: 11px;
+    }
+    .logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--brand), #8c5cff);
+    }
+    .head h1 { margin: 0; font-size: .92rem; }
+    .head p { margin: 3px 0 0; color: var(--muted); font-size: .72rem; }
+    .chip {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 8px;
+      color: var(--muted);
+      font-size: .68rem;
+    }
+    .metrics {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .metric {
+      border: 1px solid var(--border);
+      background: rgba(17, 25, 39, 0.78);
+      border-radius: 11px;
+      padding: 9px;
+      text-align: center;
+    }
+    .metric strong { font-size: 1.15rem; }
+    .metric p { margin: 3px 0 0; color: var(--muted); font-size: .66rem; }
+    .status {
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px;
+      color: var(--muted);
+      font-size: .79rem;
+      min-height: 36px;
+    }
+    .server {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+      font-size: .73rem;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--danger); }
+    .dot.ok { background: var(--success); }
+    .btns { margin-top: 10px; display: grid; gap: 7px; }
+    button {
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 9px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .primary { background: linear-gradient(135deg, var(--brand), #7a67ff); color: #fff; border: none; }
+    .ghost { background: transparent; color: var(--text); }
+    .tiny { background: rgba(20, 31, 50, 0.7); color: var(--muted); font-size: .78rem; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .foot {
+      border-top: 1px solid var(--border);
+      margin-top: 10px;
+      padding-top: 8px;
+      color: var(--muted);
+      font-size: .68rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div style="display:flex;gap:10px;align-items:center;">
+        <div class="logo">UX</div>
+        <div>
+          <h1>UltraExtractor</h1>
+          <p>AI page capture</p>
+        </div>
+      </div>
+      <span class="chip" id="platformChip">Detecting...</span>
+    </div>
+
+    <section class="metrics">
+      <article class="metric"><strong id="blockCount">0</strong><p>Blocks</p></article>
+      <article class="metric"><strong id="charCount">0</strong><p>Chars</p></article>
+      <article class="metric"><strong id="readyState">No</strong><p>Ready</p></article>
+    </section>
+
+    <div class="status" id="status">Waiting for page analysis...</div>
+
+    <div class="server"><span id="serverDot" class="dot"></span><span id="serverLabel">Web UI offline (localhost:5050)</span></div>
+
+    <div class="btns">
+      <button id="btnExtract" class="ghost">Refresh Extraction</button>
+      <button id="btnSendUI" class="primary" disabled>Send to Web UI</button>
+      <button id="btnCopy" class="tiny" disabled>Copy Markdown</button>
+      <button id="btnDownload" class="tiny" disabled>Download .txt</button>
+    </div>
+
+    <div class="foot">Supports ChatGPT · Claude · Gemini · DeepSeek · AI Studio</div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
